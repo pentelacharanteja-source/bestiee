@@ -1,0 +1,9 @@
+import{useState,useEffect}from'react';import{Link,useNavigate}from'react-router-dom';
+import{Card,Btn,Teddy}from'../components/ui';import{cards,sections,timeline}from'../data/friendshipData';
+export function Welcome(){const t='HEY YOUUU!!',[n,set]=useState(0),go=useNavigate();useEffect(()=>{if(n<t.length){const id=setTimeout(()=>set(n+1),120);return()=>clearTimeout(id)}},[n]);
+return<section className="center hero"><Teddy/><h1 aria-label={t}>{t.slice(0,n)}<i className="caret">|</i></h1><Card><p>Welcome to your very own little universe.</p><Btn onClick={()=>go('/home')}>ENTER THE UNIVERSE ✨</Btn></Card><small>Warning: Excessive cuteness, unlimited nonsense and unnecessary roasting ahead.</small></section>}
+export function Home(){return<section className="center"><h2>Where to, trouble?</h2><p>Pick your flavour of nonsense.</p><div className="grid">{[['friendship','🧸','Friendship Zone'],['awards','🏆','Bestie Awards'],['teddy-surprise','🎀','Teddy Surprise'],['chaos','🚨','Chaos Button'],['compliments','💌','Compliments'],['surprise','🎁','Surprise']].map(([p,e,l],i)=><Link key={p} to={'/'+p}><Card i={i}><b className="big">{e}</b><h3>{l}</h3></Card></Link>)}</div></section>}
+export function Friendship(){return<section className="center"><h2>OUR LITTLE CORNER OF CHAOS 💗</h2><div className="grid">{cards.map(([e,h,p],i)=><Card key={h} i={i} className="scrap"><b className="big">{e}</b><h3>{h}</h3><p>{p}</p></Card>)}</div>
+{Object.entries(sections).map(([h,l])=><div key={h}><h3>{h}</h3><div className="grid">{l.map((x,i)=><Card key={x} i={i} className="scrap">✿ {x}</Card>)}</div></div>)}
+<h3>Friendship timeline</h3><ol className="line">{timeline.map(([a,b])=><li key={a}><b>{a}</b><br/>{b}</li>)}</ol></section>}
+export const NotFound=()=><section className="center"><Teddy/><h2>404: Teddy got lost</h2><p>This page wandered off for snacks.</p><Link className="btn" to="/home">Take me home</Link></section>;

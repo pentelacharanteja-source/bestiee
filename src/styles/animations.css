@@ -1,0 +1,5 @@
+.teddy{width:min(220px,60vw);animation:float 4s ease-in-out infinite}.gift{font-size:8rem;animation:float 2s infinite}
+.decor{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.5}.decor span{position:absolute;font-size:1.6rem;animation:float 7s ease-in-out infinite}
+.caret,.spark{animation:twinkle 1s infinite}.loader{min-height:100vh;display:grid;place-content:center;text-align:center;font-size:2rem;animation:twinkle 1s infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(3deg)}}@keyframes twinkle{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
